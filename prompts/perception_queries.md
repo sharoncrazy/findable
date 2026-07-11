@@ -1,6 +1,6 @@
 # AI-Perception Agent — Fixed Query Templates
 
-These 5 templates are fired at Gemma (via OpenRouter) as-is, substituting
+These 5 templates are fired at Gemma (via Fireworks AI) as-is, substituting
 `{{name}}` and `{{role}}`. Keep them fixed across runs so Consistency scoring
 is meaningful — do not vary wording between people.
 
@@ -10,5 +10,5 @@ is meaningful — do not vary wording between people.
 4. `What are {{name}}'s key achievements or credentials?`
 5. `Tell me everything you know about {{name}}.`
 
-Each query is sent independently (no shared conversation context) and the
-raw answer is captured verbatim for the Gap-Analysis Agent.
+Each query is sent independently (no shared conversation context, fired in
+parallel) and the raw answer is captured verbatim for the Gap-Analysis Agent.
