@@ -23,17 +23,26 @@ WORKDIR /app
 ENV NODE_ENV=production
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 
+# Python + the FastAPI/agno agent service, running alongside Next.js in this
+# same container (see entrypoint.sh). bash is installed for `wait -n`
+# support, which busybox's default ash/sh doesn't reliably provide.
+RUN apk add --no-cache python3 py3-pip bash
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY agent-service/requirements.txt ./agent-service/requirements.txt
+RUN pip install --no-cache-dir -r agent-service/requirements.txt
+COPY --chown=nextjs:nodejs agent-service ./agent-service
+
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Read at runtime via fs.readFileSync (lib/promptLoader.ts) — Next's
-# standalone output only traces JS module imports, so these plain-text
-# assets need to be copied in explicitly or the app 500s at request time.
-COPY --from=builder --chown=nextjs:nodejs /app/prompts ./prompts
-COPY --from=builder --chown=nextjs:nodejs /app/rubric ./rubric
+COPY --chown=nextjs:nodejs entrypoint.sh ./entrypoint.sh
+RUN chmod +x ./entrypoint.sh
 
 USER nextjs
 EXPOSE 3000
 ENV PORT=3000
-CMD ["node", "server.js"]
+ENV AGENT_SERVICE_URL=http://127.0.0.1:8000
+CMD ["./entrypoint.sh"]

@@ -41,3 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 .claude
+
+# python (agent-service)
+agent-service/__pycache__/
+agent-service/**/__pycache__/
+agent-service/.venv/
+agent-service/venv/
+*.pyc

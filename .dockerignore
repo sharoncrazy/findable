@@ -4,3 +4,7 @@ node_modules
 .env
 .env.local
 /*.md
+agent-service/__pycache__
+agent-service/**/__pycache__
+agent-service/.venv
+agent-service/venv
