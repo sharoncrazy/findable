@@ -3,6 +3,8 @@ import type { RecommendationItem } from "@/lib/types";
 
 interface RecommendationsListProps {
   items: RecommendationItem[];
+  className?: string;
+  delay?: number;
 }
 
 function tagStyle(tag: string) {
@@ -13,9 +15,14 @@ function tagStyle(tag: string) {
 
 export default function RecommendationsList({
   items,
+  className = "",
+  delay = 0,
 }: RecommendationsListProps) {
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+    <section
+      className={`h-full animate-fade-in rounded-2xl border border-slate-800/70 bg-slate-900/50 p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] backdrop-blur-xl transition-all duration-300 ease-out hover:border-teal-400/30 hover:shadow-[0_0_50px_-12px_rgba(20,184,166,0.3)] ${className}`}
+      style={{ animationDelay: `${delay}ms` }}
+    >
       <h3 className="mb-4 text-lg font-semibold text-slate-100">
         Recommended Optimizations
       </h3>
@@ -23,7 +30,8 @@ export default function RecommendationsList({
         {items.map((item, i) => (
           <li
             key={i}
-            className="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950 p-4"
+            className="animate-fade-in flex items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-900/60 p-4 transition-all duration-300 ease-out hover:border-teal-400/30"
+            style={{ animationDelay: `${i * 75}ms` }}
           >
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
             <div className="flex-1">

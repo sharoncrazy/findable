@@ -12,6 +12,8 @@ import type { SubMetrics } from "@/lib/types";
 
 interface MetricsChartProps {
   metrics: SubMetrics;
+  className?: string;
+  delay?: number;
 }
 
 const LABELS: Record<keyof SubMetrics, string> = {
@@ -22,14 +24,19 @@ const LABELS: Record<keyof SubMetrics, string> = {
   framing: "Framing",
 };
 
-export default function MetricsChart({ metrics }: MetricsChartProps) {
+export default function MetricsChart({
+  metrics,
+  className = "",
+  delay = 0,
+}: MetricsChartProps) {
   const data = (Object.keys(LABELS) as (keyof SubMetrics)[]).map((key) => ({
     metric: LABELS[key],
     value: metrics[key],
   }));
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+      <section       className={`flex h-full animate-fade-in flex-col rounded-2xl border border-slate-800/70 bg-slate-900/50 p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] backdrop-blur-xl transition-all duration-300 ease-out hover:border-teal-400/30 hover:shadow-[0_0_50px_-12px_rgba(20,184,166,0.3)] ${className}`}
+      style={{ animationDelay: `${delay}ms` }}>
       <h3 className="mb-2 text-lg font-semibold text-slate-100">
         Sub-Metric Breakdown
       </h3>

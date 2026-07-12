@@ -138,25 +138,26 @@ export default function Home() {
       {view === "result" && result && (
         <div className="space-y-8 py-10">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-slate-100">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-100">
               Your AI Footprint Report
             </h2>
             <button
               type="button"
               onClick={reset}
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 transition hover:border-teal-400 hover:text-teal-300"
+              className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 transition-all duration-300 ease-out hover:border-teal-400 hover:text-teal-300"
             >
               New audit
             </button>
           </div>
 
-          <ScoreHero compositeScore={result.compositeScore} />
-          <MetricsChart metrics={result.metrics} />
+          <ScoreHero compositeScore={result.compositeScore} delay={0} />
+          <MetricsChart metrics={result.metrics} delay={120} />
           <ComparisonView
             aiSays={result.aiSays}
             verifiedTruth={result.verifiedTruth}
+            delay={240}
           />
-          <RecommendationsList items={result.recommendations} />
+          <RecommendationsList items={result.recommendations} delay={360} />
         </div>
       )}
 

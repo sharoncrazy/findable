@@ -24,7 +24,7 @@ export default function ProgressTracker({ phaseIndex }: ProgressTrackerProps) {
                   done
                     ? "bg-emerald-500 text-slate-950 shadow-[0_0_18px_2px_rgba(16,185,129,0.7)]"
                     : active
-                      ? "bg-teal-500 text-slate-950 shadow-[0_0_18px_2px_rgba(20,184,166,0.8)]"
+                  ? "bg-teal-500 text-slate-950 shadow-[0_0_18px_2px_rgba(20,184,166,0.8)] ring-8 ring-teal-950/50"
                       : "bg-slate-800 text-slate-500"
                 }`}
               >
